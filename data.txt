@@ -1,0 +1,6 @@
+[H[2J[3J
+Välomen till mitt RECON.skript för linux miljö
+Körs av josef | Datum: 26-12-08 13:08:03
+************************************************[0;
+
+ [+] HÅRDVARA (CPU & RAM)[0;
