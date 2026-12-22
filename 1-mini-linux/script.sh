@@ -1,30 +1,35 @@
-#! /bin/bash
-#
-#Detta skript samlar in grundläggande systeminformation
-#
-#Kan användas för följande attacker
-#
-#Author:    Frans Schartau
-#Last update 2026-12-08
+#!/bin/bash
+# Detta skript samlar in grundläggande systeminformation
+# Author: Frans Schartau
+# Last update: 2026-12-22
 
-#Färgkoder
-Green='\033[0;32m'
-Yellow='\033[0;33m'
-XX='\033[0;' #Återställer färg
+# Färgkoder
+GREEN='\033[0;32m'
+YELLOW='\033[0;33m'
+XX='\033[0m' # Återställer färg
 
-#Rensa skärmen och skriv ut en tydlig banner
-clear 
-echo -e 
-"${Yellow}***********************************************"
-echo "Välomen till mitt RECON.skript för linux miljö"
-echo "Körs av $USER | Datum: $(date '+%y-%m-%d %H:%M:%S')"
-echo -e "************************************************${XX}"
+clear
+echo -e "${YELLOW}***********************************************"
+echo "Välkommen till mitt recon-skript för Linux-miljö"
+echo "Körs av $USER | Datum: $(date '+%Y-%m-%d %H:%M:%S')"
+echo -e "***********************************************${XX}"
 
+echo -e "\n${GREEN}[+] ANVÄNDARE${XX}"
+whoami
+id
 
-# 1. SYSTEM & KERNEL
-echo -e "\n${GREEN} [+] HÅRDVARA (CPU & RAM)${XX}"
-lscpu | grep "Model name" | sed '\Model name: \s*/CPU: /'
-free -h | awk '/^Mem:/ {print "RAM: " $3 " använt av totalt $2}'
+echo -e "\n${GREEN}[+] SYSTEM & KERNEL${XX}"
+hostname
+uname -r
+grep PRETTY_NAME /etc/os-release
+uptime -p
 
+echo -e "\n${GREEN}[+] HÅRDVARA (CPU, RAM & DISK)${XX}"
+LC_ALL=C lscpu | grep "Model name" | sed 's/Model name:\s*/CPU: /'
+LC_ALL=C free -h | awk '/^Mem:/ {print "RAM: " $3 " använt av totalt " $2}'
+df -h /
 
-# TESTER
+echo -e "\n${GREEN}[+] NÄTVERK${XX}"
+ip -brief address
+ip route
+ss -tuln
